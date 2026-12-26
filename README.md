@@ -30,7 +30,7 @@ only, no titles) are readable by anyone with the link, since the page counts fre
 
 ## Work on it
 
-* Tests: `npm test` (runs `TZ=Europe/Lisbon node --test`).
+* Tests: `npm test`. The test files set `TZ=Europe/Lisbon` themselves.
 * Shell preview: `node ~/.claude/skills/logishell-shell/preview.mjs .`
 * Kit locally: see "Work on it" in LogiShell/mini-app-kit, then set `slots.api` in the shell's localStorage to
   `"http://localhost:8790"`.

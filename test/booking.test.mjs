@@ -13,7 +13,7 @@ const NOW = new Date('2026-12-15T07:00:00Z'); // Tue, 08:00 in Berlin
 
 test('config: an unknown zone is refused, odd values fall back, busy loses its titles', () => {
   assert.match(cleanConfig({ tz: 'Mars/Base' }).error, /пояс/);
-  const c = cleanConfig({ tz: 'Europe/Berlin', settings: { duration: 999, days: { 1: { on: true, from: '25:00', to: '12:00' } } }, busy: [{ date: '2026-12-15', from: '11:00', to: '12:00', title: 'Секрет' }, { date: 'x' }] }).config;
+  const c = cleanConfig({ tz: 'Europe/Berlin', settings: { duration: 999, days: { 1: { on: true, from: '25:00', to: '12:00' } } }, busy: [{ date: '2026-12-15', from: '11:00', to: '12:00', title: 'Секрет' }, { date: 'x' }] }, NOW).config;
   assert.equal(c.settings.duration, 30);
   assert.deepEqual(c.settings.days[1], { on: true, from: '10:00', to: '12:00' });
   assert.deepEqual(c.busy, [{ date: '2026-12-15', from: '11:00', to: '12:00', weekly: false }]);
